@@ -1,0 +1,45 @@
+# =============================================================================
+# Tier-1 Agentic Support Bot  --  Python dependencies
+# =============================================================================
+# Install everything with:   pip install -r requirements.txt
+#
+# WHY these packages (interview-ready notes):
+#   - The LLM "brain" (reasoning + tool routing) runs on OpenRouter, an
+#     OpenAI-COMPATIBLE gateway -- so we use the langchain-openai client and
+#     just point it at OpenRouter's base URL. Free, tool-capable models live there.
+#   - The embedding model for RAG runs LOCALLY via sentence-transformers, so
+#     the retrieval layer is free and works offline. OpenRouter is inference-only
+#     and does NOT expose an embeddings endpoint -- decoupling the two is a
+#     deliberate design choice, not an accident.
+#
+# Versions are pinned as MINIMUMS (>=) so `pip` installs the latest compatible
+# release. The APIs used here (ChatOpenAI, create_tool_calling_agent,
+# AgentExecutor, FAISS, HuggingFaceEmbeddings) are stable across the LangChain
+# 0.3.x / 1.0 lines.
+# =============================================================================
+
+# ---- Web UI ------------------------------------------------------------------
+streamlit>=1.36.0
+
+# ---- LangChain core + agent framework ---------------------------------------
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0          # FAISS vector store wrapper + TextLoader
+langchain-text-splitters>=0.3.0     # RecursiveCharacterTextSplitter
+langchain-classic>=1.0.0            # provides AgentExecutor + create_tool_calling_agent
+                                    # (moved out of `langchain.agents` in LangChain 1.0).
+                                    # Harmless/ignored on the 0.3.x line via the import
+                                    # fallback in app.py.
+
+# ---- LLM provider: OpenRouter, via the OpenAI-compatible client -------------
+langchain-openai>=0.2.0
+
+# ---- Embeddings: local + free (no API key, runs offline) --------------------
+langchain-huggingface>=0.1.0
+sentence-transformers>=2.7.0
+
+# ---- Vector store: FAISS (in-memory, single dependency) ---------------------
+faiss-cpu>=1.8.0
+
+# ---- Config / secrets loading -----------------------------------------------
+python-dotenv>=1.0.0

@@ -1,0 +1,20 @@
+NimbusCloud Help Center — Frequently Asked Questions
+Last updated: August 2026
+
+ABOUT NIMBUSCLOUD
+NimbusCloud is a SaaS platform that provides managed API hosting, usage analytics, and team collaboration tools for developers. Our plans are Free, Pro ($29/month), and Enterprise (custom pricing).
+
+REFUND POLICY
+We offer a 30-day money-back guarantee on all Pro plan subscriptions. To request a refund, email billing@nimbuscloud.io from your account's registered address within 30 days of purchase. Refunds are processed to the original payment method within 5 to 7 business days. Enterprise contracts are non-refundable and governed by the signed order form. Annual plans cancelled after 30 days are prorated for the unused months, minus a 10% administrative fee.
+
+PASSWORD RESETS AND ACCOUNT ACCESS
+To reset your password, click "Forgot Password" on the login page and enter your account email. A reset link valid for 60 minutes will be sent to your inbox. If you do not receive the email, check your spam folder and confirm the address matches your account. Accounts are locked for 15 minutes after 5 consecutive failed login attempts as a security measure. Two-factor authentication (2FA) can be enabled under Settings > Security, and we support authenticator apps such as Google Authenticator and Authy.
+
+API RATE LIMITS
+Free plan accounts are limited to 60 API requests per minute and 10,000 requests per month. Pro plan accounts are limited to 1,000 requests per minute and 5,000,000 requests per month. Enterprise limits are negotiated per contract. When you exceed your rate limit, the API returns HTTP status code 429 (Too Many Requests) along with a Retry-After header indicating how many seconds to wait. Rate limits reset on a rolling 60-second window, not at a fixed clock time.
+
+DATA AND SECURITY
+All data is encrypted in transit using TLS 1.3 and at rest using AES-256. NimbusCloud is SOC 2 Type II compliant. We retain deleted account data for 30 days before permanent erasure, during which recovery is possible by contacting support.
+
+SUPPORT HOURS
+Standard support is available Monday to Friday, 9am to 6pm Pacific Time. Enterprise customers receive 24/7 priority support and a dedicated account manager.
